@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ToddlerTypeGuard.Controls"
+             x:Class="ToddlerTypeGuard.Views.MainPage"
+             BackgroundColor="#0f0f23"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <!-- Hero Display Area (takes remaining space) -->
+        <Grid Grid.Row="0"
+              BackgroundColor="#1a1a2e">
+
+            <!-- Pulse effect background -->
+            <Ellipse x:Name="PulseEffect"
+                     Fill="#e94560"
+                     Opacity="0"
+                     WidthRequest="400"
+                     HeightRequest="400"
+                     HorizontalOptions="Center"
+                     VerticalOptions="Center"/>
+
+            <!-- Large character display -->
+            <Label x:Name="HeroCharacterLabel"
+                   Text=""
+                   FontSize="350"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   TextColor="#e94560"/>
+
+            <!-- Close button (discrete, top-right) -->
+            <Button x:Name="CloseButton"
+                    Text="X"
+                    FontSize="12"
+                    WidthRequest="36"
+                    HeightRequest="28"
+                    BackgroundColor="#333333"
+                    TextColor="#666666"
+                    BorderWidth="0"
+                    CornerRadius="4"
+                    HorizontalOptions="End"
+                    VerticalOptions="Start"
+                    Margin="0,10,10,0"
+                    Clicked="OnCloseClicked"/>
+        </Grid>
+
+        <!-- Virtual Keyboard (bottom portion) -->
+        <controls:VirtualKeyboard x:Name="VirtualKeyboard"
+                                  Grid.Row="1"
+                                  HeightRequest="220"/>
+
+    </Grid>
+
+</ContentPage>
